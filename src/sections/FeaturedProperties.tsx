@@ -1,11 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import { Building2, ArrowRight, MapPin, Star, TrendingUp, Sparkles } from "lucide-react";
 import useSWR from "swr";
-import { useRef } from "react";
 import { Property } from "@/types";
 import { PropertyCard } from "@/components/property/PropertyCard";
 import { PropertyCardSkeleton } from "@/components/property/PropertyCardSkeleton";
@@ -43,9 +41,6 @@ export function FeaturedProperties() {
           highlight="Built for life in Bhutan."
           subtitle="Handpicked listings from across Bhutan — vetted, verified, and beautifully presented."
         />
-
-        {/* ── 3D Image Showcase directly below Property title ── */}
-        <Bhutan3DShowcase />
 
         {isLoading ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
@@ -130,81 +125,6 @@ export function FeaturedProperties() {
         </motion.div>
       </div>
     </section>
-  );
-}
-
-function Bhutan3DShowcase() {
-  const cardRef = useRef<HTMLDivElement>(null);
-
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-
-  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [4, -4]), {
-    stiffness: 160,
-    damping: 25,
-  });
-  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-6, 6]), {
-    stiffness: 160,
-    damping: 25,
-  });
-
-  function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {
-    const rect = cardRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    mouseX.set((e.clientX - rect.left) / rect.width - 0.5);
-    mouseY.set((e.clientY - rect.top) / rect.height - 0.5);
-  }
-
-  function handleMouseLeave() {
-    mouseX.set(0);
-    mouseY.set(0);
-  }
-
-  return (
-    <div className="mt-8 mb-12">
-      {/* 3D Showcase Card */}
-      <div className="relative max-w-5xl mx-auto">
-        {/* Ambient glow behind the card */}
-        <div
-          className="absolute -inset-2 rounded-3xl blur-2xl opacity-40 pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(ellipse at 25% 40%, rgba(212,175,55,0.4) 0%, transparent 65%), radial-gradient(ellipse at 75% 60%, rgba(14,165,233,0.3) 0%, transparent 65%)",
-          }}
-        />
-
-        {/* 3D tilt card */}
-        <motion.div
-          ref={cardRef}
-          style={{ rotateX, rotateY, transformStyle: "preserve-3d", perspective: 1200 }}
-          onMouseMove={handleMouseMove}
-          onMouseLeave={handleMouseLeave}
-          className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl border border-black/10 dark:border-white/15 bg-neutral-950 transition-shadow hover:shadow-[0_20px_50px_rgba(212,175,55,0.2)]"
-          whileHover={{ scale: 1.008 }}
-          transition={{ type: "spring", stiffness: 200, damping: 30 }}
-        >
-          {/* Main Showcase Image — clean & uncluttered */}
-          <div className="relative w-full aspect-[16/9] sm:aspect-[16/8] md:aspect-[16/7.5] max-h-[580px] overflow-hidden bg-neutral-900 flex items-center justify-center">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/image/hh.png"
-              alt="Luxury Architecture in Bhutan"
-              className="w-full h-full object-cover object-center block"
-              loading="eager"
-              onError={(e) => {
-                const target = e.currentTarget;
-                if (!target.src.endsWith("/hh.png")) {
-                  target.src = "/hh.png";
-                }
-              }}
-            />
-
-            {/* Subtle inner reflection border */}
-            <div className="absolute inset-0 rounded-2xl sm:rounded-3xl pointer-events-none border border-white/10" />
-          </div>
-        </motion.div>
-      </div>
-    </div>
   );
 }
 
