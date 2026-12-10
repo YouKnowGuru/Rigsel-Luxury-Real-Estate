@@ -16,9 +16,6 @@ import { PropertyCategories } from "@/sections/PropertyCategories";
 // reducing the initial JS bundle and improving Time-to-Interactive.
 // Note: components that need ssr:false live in <ClientOnlySections> because
 // ssr:false is not allowed in Server Components.
-const EditorialToday = dynamic(() =>
-  import("@/sections/EditorialToday").then((m) => ({ default: m.EditorialToday }))
-);
 const HorizontalShowcase = dynamic(() =>
   import("@/sections/HorizontalShowcase").then((m) => ({ default: m.HorizontalShowcase }))
 );
@@ -95,7 +92,6 @@ export default function Home() {
         endpoint="/api/properties?limit=10&sortBy=createdAt&sortOrder=desc"
       />
       <PropertyCategories />
-      <EditorialToday />
       <ArchitectureDesignShowcase />
       <SolutionsShowcase />
       <LandCalculator />
