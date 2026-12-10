@@ -31,17 +31,10 @@ const values = [
   },
 ];
 
-const milestones = [
-  { year: "2015", event: "Founded with a vision for transparent real estate." },
-  { year: "2018", event: "Expanded to connect more genuine buyers and sellers." },
-  { year: "2021", event: "Helped over 500 clients find their land and homes." },
-  { year: "2024", event: "Recognised for excellence across Bhutan." }
-];
-
 const stats = [
   { v: "500+", l: "Happy families" },
-  { v: "20+", l: "Districts" },
-  { v: "12+", l: "Years of trust" },
+  { v: "20", l: "Districts" },
+  { v: "1+", l: "Years of trust" },
   { v: "4.9", l: "Average rating" },
 ];
 
@@ -144,36 +137,6 @@ export default function AboutPage() {
               </motion.div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* Timeline */}
-      <section className="bg-fog section-y">
-        <div className="container-apple">
-          <SectionHeader
-            eyebrow="Journey"
-            title="A decade of property."
-            highlight="In Bhutan."
-          />
-          <ol className="space-y-3">
-            {milestones.map((m, i) => (
-              <motion.li
-                key={m.year}
-                initial={{ opacity: 0, x: -16 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.06, duration: 0.5 }}
-                className="glass rounded-apple-lg p-5 sm:p-6 flex items-baseline gap-5 sm:gap-8"
-              >
-                <span className="text-[clamp(1.5rem,1.25rem+0.75vw,2rem)] font-semibold tabular-nums tracking-tighter3 text-foreground">
-                  {m.year}
-                </span>
-                <p className="text-[15px] sm:text-[16px] text-ink-500 leading-snug2">
-                  {m.event}
-                </p>
-              </motion.li>
-            ))}
-          </ol>
         </div>
       </section>
 

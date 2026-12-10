@@ -87,6 +87,7 @@ export const WEBSITE_KNOWLEDGE_STATIC = `
 - /downloads — Downloadable documents/forms
 - /contact — Contact form, phone, email, map, WhatsApp CTA
 - /terms — Terms & conditions (Bhutan law, Land Act reference, liability limits)
+- /privacy — Privacy policy (what we collect, cookies, sharing, retention, your rights)
 
 **Services highlighted on site:**
 - **Phojaa95 Solutions:** custom websites, mobile apps (iOS/Android/PWA), and business software — portfolio at /phojaa95-solutions; clients submit project briefs via the inquiry form

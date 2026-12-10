@@ -43,7 +43,7 @@ const linkColumns = [
       { name: "Our story", href: "/about" },
       { name: "Trust & verification", href: "/about#trust" },
       { name: "Terms & conditions", href: "/terms" },
-      { name: "Privacy", href: "/terms" },
+      { name: "Privacy", href: "/privacy" },
     ],
   },
 ];
@@ -136,7 +136,7 @@ export function Footer() {
                 Terms of use
               </Link>
               <span className="text-ink-300">|</span>
-              <Link href="/terms" className="hover:text-foreground transition-colors">
+              <Link href="/privacy" className="hover:text-foreground transition-colors">
                 Privacy policy
               </Link>
               <span className="text-ink-300">|</span>

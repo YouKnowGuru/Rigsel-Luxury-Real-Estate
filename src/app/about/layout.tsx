@@ -3,7 +3,7 @@ import { Metadata } from "next";
 export const metadata: Metadata = {
   title: "About PHOJAA95 Real Estate | Trusted Property Agency in Bhutan",
   description:
-    "Learn about PHOJAA95 Real Estate — Bhutan's most trusted property agency since 2015. 500+ happy families, 20+ districts covered. Transparent, honest, and reliable real estate services across Bhutan.",
+    "Learn about PHOJAA95 Real Estate — Bhutan's most trusted property agency since 2015. 500+ happy families, 20 districts covered. Transparent, honest, and reliable real estate services across Bhutan.",
   keywords: [
     "about PHOJAA95 Real Estate",
     "Bhutan real estate agency",
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "About PHOJAA95 Real Estate | Trusted Property Agency in Bhutan",
     description:
-      "Bhutan's most trusted property agency since 2015. 500+ families served across 20+ districts with care, honesty, and professionalism.",
+      "Bhutan's most trusted property agency since 2015. 500+ families served across 20 districts with care, honesty, and professionalism.",
     type: "website",
     url: "https://phojaarealestate.com/about",
   },

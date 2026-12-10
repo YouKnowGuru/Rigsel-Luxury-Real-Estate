@@ -61,7 +61,7 @@ const priceRanges = [
 /* ── Floating glassmorphic stat pills ── */
 const heroStats = [
   { icon: Building2, value: "500+", label: "Verified Listings" },
-  { icon: MapPin, value: "20+", label: "Districts Covered" },
+  { icon: MapPin, value: "20", label: "Districts Covered" },
   { icon: ShieldCheck, value: "100%", label: "Trusted Nationwide" },
 ];
 
@@ -78,8 +78,8 @@ const fadeUp = {
 /* ── Typewriter headline ──
     A set of real-estate headlines rotate through the typewriter on mount — each
     one types itself out, holds, deletes, then the next headline takes over.
-    - An invisible full-text placeholder (the longest headline) reserves the exact
-      layout so nothing shifts while characters appear (works with responsive wrapping too).
+    - Invisible copies of every headline are stacked in one grid cell so the
+      tallest wrapped layout is reserved at any viewport width (nothing shifts).
     - The `hlStart`→`hlEnd` substring of the active headline stays inside the
       animated gradient span as it types.
     - Honors prefers-reduced-motion (renders the first headline instantly, no cursor). */
@@ -93,12 +93,6 @@ const HEADLINES = [
   { text: "Build Your Future Home in Bhutan", hlStart: 11, hlEnd: 22 },
   { text: "Secure Smart Investments in Bhutan", hlStart: 7, hlEnd: 24 },
 ];
-// Reserve layout space using the longest headline so nothing shifts while typing.
-const LONGEST_HEADLINE = HEADLINES.reduce(
-  (max, h) => (h.text.length > max.length ? h.text : max),
-  HEADLINES[0].text,
-);
-
 function useHeadlineTyper() {
   const reduce = useReducedMotion();
   const [idx, setIdx] = useState(0);
@@ -383,15 +377,20 @@ export function Hero() {
           initial="hidden"
           animate="visible"
           aria-label={phrase.text}
-          className="relative mt-6 font-serif font-medium tracking-tight leading-[1.05] text-balance text-white max-w-5xl mx-auto"
-          style={{ fontSize: "clamp(2.5rem, 1.8rem + 4vw, 5.5rem)", textShadow: "0 10px 50px rgba(0,0,0,0.5)" }}
+          className="hero-headline relative mt-6 font-serif font-medium tracking-tight leading-[1.05] text-balance text-white max-w-5xl mx-auto"
         >
-          {/* invisible full-text placeholder — reserves space so nothing shifts while typing */}
-          <span className="invisible block" aria-hidden="true">
-            {LONGEST_HEADLINE}
+          {/* Invisible sizer: all headlines share one grid cell, so the container
+              reserves the tallest wrapped layout at any viewport width. */}
+          <span className="grid" aria-hidden="true">
+            {HEADLINES.map((h) => (
+              <span key={h.text} className="invisible col-start-1 row-start-1">
+                {h.text}
+              </span>
+            ))}
           </span>
-          {/* typed overlay */}
-          <span className="absolute inset-0 flex items-center justify-center text-center flex-wrap px-2">
+          {/* Typed overlay: a single inline text run (not separate flex items)
+              so words wrap exactly like the sizer, including on small screens. */}
+          <span className="absolute inset-0 block text-center">
             <span>{headBefore}</span>
             {headHL && (
               <span className="bg-gradient-to-r from-sky via-bhutan-gold to-sky bg-[length:200%_auto] bg-clip-text text-transparent animate-gradient-text">
@@ -400,7 +399,7 @@ export function Hero() {
             )}
             {headAfter && <span>{headAfter}</span>}
             {!reduceMotion && (
-              <span aria-hidden="true" className="inline-block align-middle w-[0.05em] h-[0.85em] ml-[0.08em] rounded-full bg-gradient-to-b from-bhutan-gold to-sky shadow-[0_0_14px_2px_rgba(197,165,114,0.65)] origin-center animate-caret-glow shrink-0" />
+              <span aria-hidden="true" className="inline-block align-middle w-[0.05em] h-[0.85em] ml-[0.08em] rounded-full bg-gradient-to-b from-bhutan-gold to-sky shadow-[0_0_14px_2px_rgba(197,165,114,0.65)] origin-center animate-caret-glow" />
             )}
           </span>
         </motion.h1>

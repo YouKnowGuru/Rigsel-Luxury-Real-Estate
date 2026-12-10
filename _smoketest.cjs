@@ -19,6 +19,7 @@ const targets = [
   '/downloads',
   '/land-calculator',
   '/terms',
+  '/privacy',
   '/admin',
   '/admin/dashboard',
   '/admin/properties',

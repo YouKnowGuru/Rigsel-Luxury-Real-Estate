@@ -50,7 +50,7 @@ const contactInfo = [
     icon: Phone,
     title: "Call us",
     content: "+975 1611 1999",
-    subContent: "Mon – Sat, 9AM – 6PM",
+    subContent: "Mon – Sat, 9AM – 5PM",
     href: "tel:+97516111999",
     color: "bg-emerald/10 text-emerald",
   },
@@ -65,8 +65,8 @@ const contactInfo = [
   {
     icon: Clock,
     title: "Open hours",
-    content: "Mon – Fri 9AM – 6PM",
-    subContent: "Saturday 9AM – 1PM",
+    content: "Mon – Sat",
+    subContent: "9AM – 5PM",
     color: "bg-rose/10 text-rose",
   },
 ];

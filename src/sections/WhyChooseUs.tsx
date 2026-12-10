@@ -81,7 +81,7 @@ function AnimatedStat({
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-50px" });
 
-  // Parse the raw value — support "4.9", "500+", "12+", "4.9" etc.
+  // Parse the raw value — support "4.9", "500+", "1+", "4.9" etc.
   const numericStr = value.replace(/[^0-9.]/g, "");
   const suffix = value.replace(/[0-9.]/g, "");
   const target = parseFloat(numericStr) || 0;
@@ -159,8 +159,8 @@ export function WhyChooseUs() {
         <div className="mt-14 sm:mt-20 grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-10 border-t border-ink-100 dark:border-ink-700/40 pt-12">
           {[
             { v: "500+", l: "Happy families" },
-            { v: "20+", l: "Districts covered" },
-            { v: "12+", l: "Years of trust" },
+            { v: "20", l: "Districts covered" },
+            { v: "1+", l: "Years of trust" },
             { v: "4.9", l: "Average rating" },
           ].map((s, i) => (
             <AnimatedStat key={s.l} value={s.v} label={s.l} delay={i * 0.05} />
