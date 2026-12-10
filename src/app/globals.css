@@ -917,6 +917,29 @@ section.bg-background,
   background-color: #3A3A3C;
 }
 
+/* ── Buttons on permanently dark surfaces ──
+   The global `.dark .bg-white` auto-flip above is correct for light-mode
+   cards, but it also darkens CTAs that live on image heroes / dark bands
+   in BOTH themes. Those pills then blend into the background and look
+   invisible. Keep them white with dark text regardless of theme. */
+.btn-on-dark,
+.dark .btn-on-dark {
+  background-color: #FFFFFF;
+  color: #1D1D1F;
+}
+.btn-on-dark:hover,
+.dark .btn-on-dark:hover {
+  background-color: rgba(255, 255, 255, 0.9);
+}
+.dark .btn-light,
+.dark .btn-light:hover {
+  background-color: #FFFFFF;
+  color: #1D1D1F;
+}
+.dark .btn-light:hover {
+  background-color: rgba(255, 255, 255, 0.9);
+}
+
 @layer utilities {
   /* Mask + edge effects */
   .mask-edges-x {

@@ -17,7 +17,7 @@ export const homeFaqs: FAQItem[] = [
   {
     question: "Can non-resident Bhutanese (NRBs) buy property in Bhutan?",
     answer:
-      "Yes! Non-resident Bhutanese living in Australia, USA, Canada, Europe, or elsewhere can safely buy land and homes in Bhutan through PHOJAA95 Real Estate. We provide complete remote coordination, legal documentation, video walkthroughs, and proxy representation for smooth transactions.",
+      "Eligibility depends on citizenship, not where you live. A Bhutanese citizen living abroad may buy and own registered land in Bhutan if they retain a valid Bhutanese Citizenship Identity Card and remain registered as a citizen. Non-citizens — including anyone who has acquired foreign citizenship — cannot own land in Bhutan, and a person who loses Bhutanese citizenship must dispose of any Bhutanese property within one year. We can help eligible clients coordinate remotely, arrange video walkthroughs, and prepare documentation, but every transfer must follow National Land Commission rules. Please confirm your citizenship status with the National Land Commission or a qualified lawyer before committing.",
   },
   {
     question: "How does PHOJAA95 Real Estate verify property listings?",

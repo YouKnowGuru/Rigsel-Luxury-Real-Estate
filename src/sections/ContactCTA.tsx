@@ -179,7 +179,7 @@ export function ContactCTA() {
             >
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 h-12 px-7 rounded-full bg-white text-ink-900 text-[15px] font-medium hover:bg-white/90 active:scale-[0.97] transition-all duration-fast no-tap outline-none focus-visible:ring-2 focus-visible:ring-white/50"
+                className="btn-on-dark inline-flex items-center gap-2 h-12 px-7 rounded-full text-[15px] font-medium active:scale-[0.97] transition-all duration-fast no-tap outline-none focus-visible:ring-2 focus-visible:ring-white/50"
               >
                 Talk to a specialist
                 <ArrowRight className="w-4 h-4" strokeWidth={2} />

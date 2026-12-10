@@ -425,7 +425,7 @@ export function Hero() {
         >
           <Link
             href="/properties"
-            className="inline-flex items-center gap-2 h-12 px-7 rounded-full bg-white text-ink-900 text-[15px] font-medium hover:bg-white/90 hover:shadow-[0_10px_40px_-8px_rgba(255,255,255,0.55)] active:scale-[0.97] transition-all duration-fast no-tap outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-black/40 shadow-[0_8px_30px_-10px_rgba(255,255,255,0.4)]"
+            className="btn-on-dark inline-flex items-center gap-2 h-12 px-7 rounded-full text-[15px] font-medium hover:shadow-[0_10px_40px_-8px_rgba(255,255,255,0.55)] active:scale-[0.97] transition-all duration-fast no-tap outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-black/40 shadow-[0_8px_30px_-10px_rgba(255,255,255,0.4)]"
           >
             Browse properties
             <ArrowRight className="w-4 h-4" strokeWidth={2} />
