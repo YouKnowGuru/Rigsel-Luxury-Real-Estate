@@ -382,7 +382,8 @@ export function Hero() {
           variants={fadeUp}
           initial="hidden"
           animate="visible"
-          className="relative mt-6 font-serif font-medium tracking-tight leading-[1.05] text-white max-w-5xl mx-auto"
+          aria-label={phrase.text}
+          className="relative mt-6 font-serif font-medium tracking-tight leading-[1.05] text-balance text-white max-w-5xl mx-auto"
           style={{ fontSize: "clamp(2.5rem, 1.8rem + 4vw, 5.5rem)", textShadow: "0 10px 50px rgba(0,0,0,0.5)" }}
         >
           {/* invisible full-text placeholder — reserves space so nothing shifts while typing */}
@@ -412,7 +413,7 @@ export function Hero() {
           animate="visible"
           className="mt-6 mx-auto max-w-2xl text-[16px] sm:text-[18px] md:text-[20px] text-white/80 leading-snug2 text-pretty"
         >
-          Browse verified land, homes, and commercial properties — or build your next website, app, or software with Phojaa95 Solutions.
+          Verified land, homes, and commercial properties across all 20 dzongkhags — with local experts guiding every step.
         </motion.p>
 
         {/* Primary CTAs */}
@@ -431,17 +432,29 @@ export function Hero() {
             <ArrowRight className="w-4 h-4" strokeWidth={2} />
           </Link>
           <Link
-            href="/phojaa95-solutions"
-            className="inline-flex items-center gap-2 h-12 px-7 rounded-full bg-sky text-white text-[15px] font-medium hover:bg-sky-hover hover:shadow-[0_12px_44px_-8px_rgba(0,113,227,0.6)] active:scale-[0.97] transition-all duration-fast no-tap outline-none focus-visible:ring-2 focus-visible:ring-sky/50 focus-visible:ring-offset-2 focus-visible:ring-offset-black/40 shadow-sky"
-          >
-            <Code2 className="w-4 h-4" strokeWidth={2} />
-            Phojaa95 Solutions
-          </Link>
-          <Link
             href="/contact"
             className="inline-flex items-center gap-1 h-12 px-7 rounded-full border border-white/30 text-white text-[15px] font-medium hover:bg-white/10 hover:border-white/50 active:scale-[0.97] transition-all duration-fast no-tap outline-none focus-visible:ring-2 focus-visible:ring-white/40 focus-visible:ring-offset-2 focus-visible:ring-offset-black/40"
           >
             Talk to a specialist
+          </Link>
+        </motion.div>
+
+        {/* Secondary link — keeps Solutions discoverable without competing
+            with the two primary actions. */}
+        <motion.div
+          custom={0.28}
+          variants={fadeUp}
+          initial="hidden"
+          animate="visible"
+          className="mt-4"
+        >
+          <Link
+            href="/phojaa95-solutions"
+            className="inline-flex items-center gap-1.5 text-[13px] sm:text-[14px] text-white/65 hover:text-white transition-colors no-tap outline-none focus-visible:ring-2 focus-visible:ring-white/40 rounded-sm"
+          >
+            <Code2 className="w-3.5 h-3.5" strokeWidth={2} />
+            Building a website, app, or software? Explore Phojaa95 Solutions
+            <ArrowRight className="w-3 h-3" strokeWidth={2} />
           </Link>
         </motion.div>
 

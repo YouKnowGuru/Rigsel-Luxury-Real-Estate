@@ -100,8 +100,8 @@ export default function Home() {
       <Testimonials />
       <FAQSection />
       <ContactCTA />
-      {/* InteractiveMapWrapper (Leaflet) + PhojaaA1Chat (AI chat) use ssr:false
-          and must live inside a Client Component boundary. */}
+      {/* PhojaaA1Chat (AI chat) uses ssr:false and must live inside a Client
+          Component boundary. */}
       <ClientOnlySections />
     </>
   );
